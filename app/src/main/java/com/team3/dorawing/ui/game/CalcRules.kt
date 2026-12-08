@@ -113,14 +113,6 @@ object CalcRules {
         return if (m == 0) "${h}시" else "${h}시 ${m}분"
     }
 
-    // 분 → 시계 그림 (이모지는 30분 단위까지 있다)
-    fun clockEmoji(minutes: Int): String {
-        val h = ((minutes / 60 - 1) % 12 + 12) % 12
-        val half = minutes % 60 >= 30
-        val code = (if (half) 0x1F55C else 0x1F550) + h
-        return String(Character.toChars(code))
-    }
-
     // 걸리는 시간 → "1시간 30분"
     fun takesText(minutes: Int): String {
         val h = minutes / 60
