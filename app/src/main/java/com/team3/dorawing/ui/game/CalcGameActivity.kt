@@ -185,11 +185,8 @@ class CalcGameActivity : BaseGameActivity() {
             CalcRules.timeText(time.start),
             CalcRules.takesText(time.takes)
         )
-        buttons = addChoices(
-            binding.listChoices,
-            time.choices.map { CalcRules.clockEmoji(it) + "  " + CalcRules.timeText(it) },
-            perRow = 2
-        ) { i, _ -> chooseTime(i) }
+        // 시간 보기는 글자가 길어 한 줄에 하나씩 둔다 (큰 글씨 설정에서도 잘리지 않게)
+        buttons = addChoices(binding.listChoices, time.choices.map { CalcRules.timeText(it) }) { i, _ -> chooseTime(i) }
         setGuide(question)
     }
 

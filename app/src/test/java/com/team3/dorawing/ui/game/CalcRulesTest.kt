@@ -75,12 +75,10 @@ class CalcRulesTest {
     }
 
     @Test
-    fun `시각과 시계 글자`() {
+    fun `시각 글자`() {
         assertEquals("2시", CalcRules.timeText(120))
         assertEquals("2시 30분", CalcRules.timeText(150))
         assertEquals("1시간 30분", CalcRules.takesText(90))
         assertEquals("30분", CalcRules.takesText(30))
-        assertEquals("🕑", CalcRules.clockEmoji(120))  // 🕑 2시
-        assertEquals("🕝", CalcRules.clockEmoji(150))  // 🕝 2시 30분
     }
 }
